@@ -1,0 +1,25 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Home | Pavan Shreyas{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to My Portfolio</h2>
+
+<p>Hello! I am Pavan Shreyas.</p>
+
+<p>
+    I am a B.Tech Computer Science student
+    passionate about Python, Django and Web Development.
+</p>
+
+<h3>My Skills</h3>
+
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
