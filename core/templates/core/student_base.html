@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | {% block title %}Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/student_dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <h2>StudentHub</h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'student_dashboard' %}"
+               class="nav-link {% block dashboard_active %}{% endblock %}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'student_list' %}"
+               class="nav-link {% block students_active %}{% endblock %}">
+                <span>♙</span> Students
+            </a>
+
+            <a href="{% url 'department_list' %}"
+               class="nav-link {% block departments_active %}{% endblock %}">
+                <span>▤</span> Departments
+            </a>
+
+            <a href="{% url 'course_list' %}"
+               class="nav-link {% block courses_active %}{% endblock %}">
+                <span>📚</span> Courses
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Student Management System</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">
+                    Pages / {% block breadcrumb %}Dashboard{% endblock %}
+                </p>
+                <h2>{% block page_heading %}Dashboard Overview{% endblock %}</h2>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        {% block content %}
+        {% endblock %}
+
+        <footer class="dashboard-footer">
+            © 2026 StudentHub. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

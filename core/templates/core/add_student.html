@@ -1,0 +1,80 @@
+{% extends 'core/student_base.html' %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block students_active %}active{% endblock %}
+
+{% block breadcrumb %}Students / Add Student{% endblock %}
+
+{% block page_heading %}Add New Student{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <p class="welcome-tag">STUDENT REGISTRATION</p>
+        <h1>Add a New Student 🎓</h1>
+        <p>Enter the student's details to create a new record.</p>
+    </div>
+    <div class="welcome-icon">📝</div>
+</section>
+
+<section class="content-card student-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Student Information</h2>
+            <p>All fields are required unless marked optional.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="add-student-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            {% for field in form %}
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="form-help">
+                        {{ field.help_text }}
+                    </small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'student_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Save Student
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to Your Dashboard!</h2>
+
+<p>You have successfully logged in.</p>
+
+<h3>User Information</h3>
+
+<p>Username: {{ request.user.username }}</p>
+<p>Email: {{ request.user.email }}</p>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'core/student_base.html' %}
+
+{% block title %}Assign Students | StudentHub{% endblock %}
+
+{% block breadcrumb %}Courses / Assign Students{% endblock %}
+
+{% block page_heading %}Student Enrollment{% endblock %}
+
+{% block courses_active %}active{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h2>Enroll Students</h2>
+        <p>Select students for <strong>{{ course.name }}</strong>.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Select Students</label>
+
+            <div class="student-selection">
+                {% for student in students %}
+
+                <label class="student-option">
+                    <input
+                        type="checkbox"
+                        name="students"
+                        value="{{ student.id }}"
+                        {% if student in enrolled_students %}checked{% endif %}
+                    >
+
+                    <span>
+                        <strong>{{ student.name }}</strong>
+                        <small>{{ student.email }}</small>
+                    </span>
+                </label>
+
+                {% empty %}
+                <p>No students registered yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'course_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Save Enrollments
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
